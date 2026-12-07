@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCAREFACE ARCADE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080817;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;background:#15152c;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{text-align:center;padding:90px 15px;background:linear-gradient(135deg,#301052,#101b40,#080817)}
+.hero h1{font-size:clamp(38px,7vw,65px);color:#c4a5ff;margin:0}
+.hero p{font-size:19px;color:#ddd}
+.btn{background:#8b5cf6;color:white;border:0;border-radius:9px;padding:13px 22px;cursor:pointer;font-size:16px;margin:8px}
+section{padding:45px 7%}
+h2{text-align:center;color:#c4a5ff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px}
+.card{background:#19182c;padding:25px;border:1px solid #45406b;border-radius:15px;text-align:center}
+.emoji{font-size:55px}
+.card h3{color:#c4a5ff}
+.card p{color:#ccc}
+#game{background:#19182c;text-align:center;padding:25px;border-radius:15px;margin-top:30px}
+#result{font-size:20px;color:#c4a5ff}
+footer{text-align:center;padding:25px;background:#15152c;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎮 SCAREFACE</div>
+<nav><a href="#home">HOME</a><a href="#games">GAMES</a></nav>
+</header>
+
+<div class="hero" id="home">
+<h1>SCAREFACE ARCADE</h1>
+<p>YOUR WORLD OF GAMES</p>
+<p>Welcome to the ultimate gaming world!</p>
+<a class="btn" href="#games">PLAY NOW</a>
+</div>
+
+<section id="games">
+<h2>🔥 EXPLORE OUR GAMES</h2>
+<div class="games">
+<div class="card">
+<div class="emoji">🎯</div>
+<h3>Number Challenge</h3>
+<p>Guess the secret number!</p>
+<button class="btn" onclick="numberGame()">PLAY NOW</button>
+</div>
+<div class="card">
+<div class="emoji">✊</div>
+<h3>Rock Paper Scissors</h3>
+<p>Challenge the computer!</p>
+<button class="btn" onclick="rps()">PLAY NOW</button>
+</div>
+<div class="card">
+<div class="emoji">⚡</div>
+<h3>Quick Click</h3>
+<p>Test your clicking speed!</p>
+<button class="btn" onclick="quick()">PLAY NOW</button>
+</div>
+</div>
+
+<div id="game">
+<h2 id="title">WELCOME GAMER!</h2>
+<p id="description">Choose any game to start.</p>
+<div id="controls"></div>
+<p id="result"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 SCAREFACE ARCADE</p>
+<p>YOUR WORLD OF GAMES 🎮</p>
+</footer>
+
+<script>
+let secret=0,score=0;
+
+function show(t,d,c){
+document.getElementById("title").innerText=t;
+document.getElementById("description").innerText=d;
+document.getElementById("controls").innerHTML=c;
+document.getElementById("result").innerText="";
+document.getElementById("game").scrollIntoView({behavior:"smooth"});
+}
+
+function numberGame(){
+secret=Math.floor(Math.random()*10)+1;
+show("🎯 NUMBER CHALLENGE","Guess a number between 1 and 10",
+'<input id="guess" type="number" min="1" max="10"><button class="btn" onclick="check()">GUESS</button>');
+}
+
+function check(){
+let n=Number(document.getElementById("guess").value);
+let r=document.getElementById("result");
+if(!n||n<1||n>10)r.innerText="Enter a number from 1 to 10!";
+else if(n===secret)r.innerText="🎉 YOU WIN!";
+else if(n<secret)r.innerText="⬆️ Try a higher number!";
+else r.innerText="⬇️ Try a lower number!";
+}
+
+function rps(){
+show("✊ ROCK PAPER SCISSORS","Choose your move!",
+'<button class="btn" onclick="play(0)">Rock</button><button class="btn" onclick="play(1)">Paper</button><button class="btn" onclick="play(2)">Scissors</button>');
+}
+
+function play(n){
+let c=Math.floor(Math.random()*3);
+let names=["Rock","Paper","Scissors"];
+let result=n===c?"DRAW!":(n-c+3)%3===1?"YOU WIN!":"COMPUTER WINS!";
+document.getElementById("result").innerText="You: "+names[n]+" | Computer: "+names[c]+" | "+result;
+}
+
+function quick(){
+score=0;
+show("⚡ QUICK CLICK","Click as many times as you can!",
+'<button class="btn" onclick="score++;document.getElementById(\'result\').innerText=\'Your Score: \'+score">CLICK ME!</button>');
+}
+</script>
+</body>
+</html>
 
